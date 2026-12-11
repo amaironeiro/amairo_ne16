@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>天彩ねいろ | ライバー紹介・イラスト依頼</title>
+<meta name="description" content="IRIAMで配信するセルフ受肉ライバー、天彩ねいろの紹介サイト。ギャラリー（一枚絵・立ち絵・SD）とイラスト依頼の案内。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌈%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Yomogi&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="bg" aria-hidden="true"></div>
+<nav aria-label="メニュー"><a href="#top">トップ</a><a href="#about">天彩ねいろとは</a><a href="#gallery-illust">ギャラリー</a><a href="#commission">イラスト依頼</a></nav>
+
+<div id="v-top">
+<header class="hero wrap">
+  <span class="star s1" aria-hidden="true">✦</span><span class="star s2" aria-hidden="true">✧</span><span class="star s3" aria-hidden="true">✦</span>
+  <div class="chara"><img id="charaImg" src="images/chara.webp" alt="天彩ねいろの立ち絵。ピンクの髪に水色のケープを羽織った女の子" width="521" height="1400" draggable="false"></div>
+  <p class="kana">あまいろ ねいろ</p>
+  <h1>天彩ねいろ</h1>
+  <div class="msg"><p>空のアトリエへようこそ🙌<br>君の日常に少しだけ彩りを✨<br>りみれす一期生！アニメとボカロが大好きなセルフ受肉ライバーの天彩ねいろです🎨🩵<br>あなたの人生をねいろに染めちゃうぞ☆</p></div>
+  <ul class="tags"><li>IRIAM</li><li>セルフ受肉</li><li>りみれす！所属</li></ul>
+  <div class="links">
+    <a class="btn iriam" href="https://web.iriam.app/s/user/ZjKjrPBVu2?uuid=78fbc924" target="_blank" rel="noopener">IRIAMで見る</a>
+    <a class="btn yt" href="https://www.youtube.com/channel/UCM8wZ8mCfbELM0yaX3WSNRQ" target="_blank" rel="noopener">YouTubeで見る</a>
+    <a class="btn iriam" href="https://x.com/Amairo_ne16" target="_blank" rel="noopener">Xで見る</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="about">
+    <h2>天彩ねいろとは</h2>
+    <div class="panel">
+      <ul class="about">
+        <li><span><b>IRIAMで配信</b>しています。</span></li>
+        <li><span><b>セルフ受肉</b>ライバーです。</span></li>
+        <li><span><b>りみれす！</b>に所属しています。</span></li>
+        <li><span><b>アニメとボカロ</b>が大好きです。</span></li>
+        <li><span><b>歴史や美術</b>にも造詣が深いです。</span></li>
+        <li><span>色んなことに<b>挑戦中</b>です。</span></li>
+        <li><span><b>1枚絵や立ち絵</b>の公開を行っています。</span></li>
+        <li><span>定期的に<b>量産企画</b>をしています。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="commission">
+    <h2>イラスト依頼</h2>
+    <p class="note">イラストのご依頼は、下の3つのサイトで受け付けています。</p>
+    <div class="plats">
+      <a class="plat" href="https://skeb.jp/@Amairo_ne16" target="_blank" rel="noopener"><strong>Skeb</strong><em>依頼する</em></a>
+      <a class="plat" href="https://tsunagu.cloud/users/amairo_ne16" target="_blank" rel="noopener"><strong>つなぐ</strong><em>依頼する</em></a>
+      <a class="plat" href="https://coconala.com/users/4824852" target="_blank" rel="noopener"><strong>ココナラ</strong><em>依頼する</em></a>
+    </div>
+  </section>
+</main>
+</div>
+<div id="v-gal" hidden="">
+<main class="wrap">
+  <section>
+    <h2>ギャラリー</h2>
+    <nav class="tabs" id="tabs" aria-label="ギャラリーの種類"><a href="#gallery-illust" data-c="illust" aria-current="page">一枚絵</a><a href="#gallery-standing" data-c="standing">立ち絵</a><a href="#gallery-sd" data-c="sd">SD（量産）</a></nav>
+    <div class="gal free" id="gal"></div>
+  </section>
+</main>
+</div>
+
+<footer>© 天彩ねいろ</footer>
+
+<!--
+  ギャラリーの画像はここで管理します。
+  1. 画像を images フォルダに入れる
+  2. 下の一覧に1行足す（caption は拡大したときに出る説明。空でもOK）
+  並び順は一覧の上から順です。消したいときはその行を消します。
+-->
+<script>
+window.SITE = {
+  chara: "images/chara.webp",
+  gallery: {
+    illust: [
+      { src: "images/illust-01.webp", caption: "" },
+      { src: "images/illust-02.webp", caption: "" },
+      { src: "images/illust-03.webp", caption: "" },
+      { src: "images/illust-04.webp", caption: "" },
+      { src: "images/illust-05.webp", caption: "" }
+    ],
+    standing: [
+      { src: "images/standing-01.webp", caption: "初期衣装" },
+      { src: "images/standing-02.webp", caption: "八月限定の水着" },
+      { src: "images/standing-03.webp", caption: "浴衣姿" },
+      { src: "images/standing-04.webp", caption: "11月〜冬の衣装" }
+    ],
+    sd: []
+  }
+};
+</script>
+<script src="script.js"></script>
+</body>
+</html>
