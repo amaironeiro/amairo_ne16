@@ -6,11 +6,12 @@
   var SITE = window.SITE || {};
   var CAPS = SITE.captions || {};
   var GROUPS = SITE.sdGroups || [];
-  function folderOf(c, g) {
-  return c === 'sd' && GROUPS.length
-    ? 'images/sd/' + g + '/'
-    : FOLDER[c];
-}
+     var FOLDER = {
+    illust: 'images/illust/',
+    standing: 'images/standing/',
+    sd: 'images/sd/'
+  };
+   
   var MODE = { illust: 'free', standing: 'free tall', sd: 'sq' };
   var EXTS = ['webp', 'png', 'jpg'];
   var CHUNK = 12;
