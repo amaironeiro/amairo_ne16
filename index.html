@@ -69,29 +69,18 @@
 <footer>© 天彩ねいろ</footer>
 
 <!--
-  ギャラリーの画像はここで管理します。
-  1. 画像を index.html と同じ場所に入れる
-  2. 下の一覧に1行足す（caption は拡大したときに出る説明。空でもOK）
-  並び順は一覧の上から順です。消したいときはその行を消します。
+  サイトの設定です。画像の一覧は書かなくて大丈夫です。
+  画像は illust / standing / sd の各フォルダに 001.webp, 002.webp … と連番で入れると、自動で並びます。
+  拡大したときの説明を出したい画像だけ、下の captions に「番号: "説明"」の形で書きます。
 -->
 <script>
 window.SITE = {
   chara: "chara.webp",
-  gallery: {
-    illust: [
-      { src: "illust-01.webp", caption: "" },
-      { src: "illust-02.webp", caption: "" },
-      { src: "illust-03.webp", caption: "" },
-      { src: "illust-04.webp", caption: "" },
-      { src: "illust-05.webp", caption: "" }
-    ],
-    standing: [
-      { src: "standing-01.webp", caption: "初期衣装" },
-      { src: "standing-02.webp", caption: "八月限定の水着" },
-      { src: "standing-03.webp", caption: "浴衣姿" },
-      { src: "standing-04.webp", caption: "11月〜冬の衣装" }
-    ],
-    sd: []
+  newestFirst: false,   // true にすると、番号が大きい（新しい）画像が先頭になります
+  captions: {
+    illust: {},
+    standing: { 1: "初期衣装", 2: "八月限定の水着", 3: "浴衣姿", 4: "11月〜冬の衣装" },
+    sd: {}
   }
 };
 </script>

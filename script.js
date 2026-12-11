@@ -2,9 +2,51 @@
    画像の一覧は index.html の window.SITE にあります。 */
 (function () {
   'use strict';
-  var SITE = window.SITE || { chara: '', gallery: {} };
-  var G = SITE.gallery || {};
-  ['illust', 'standing', 'sd'].forEach(function (k) { if (!G[k]) G[k] = []; });
+  var SITE = window.SITE || {};
+  var CAPS = SITE.captions || {};
+  var FOLDER = { illust: 'illust/', standing: 'standing/', sd: 'sd/' };
+  var EXTS = ['webp', 'png', 'jpg'];
+  var CHUNK = 12;
+  var G = { illust: [], standing: [], sd: [] };
+  var loaded = { illust: false, standing: false, sd: false };
+  var started = {};
+
+  /* 001, 002, 003 … と連番の画像を、見つからなくなるまで自動で探す */
+  function pad(n) { return ('00' + n).slice(-3); }
+  function findOne(c, n, cb) {
+    var e = 0;
+    (function next() {
+      if (e >= EXTS.length) { cb(null); return; }
+      var src = FOLDER[c] + pad(n) + '.' + EXTS[e++], im = new Image();
+      im.onload = function () { cb({ src: src, n: n, w: im.naturalWidth, h: im.naturalHeight, caption: (CAPS[c] && CAPS[c][n]) || '' }); };
+      im.onerror = next;
+      im.src = src;
+    })();
+  }
+  var found = { illust: [], standing: [], sd: [] };
+  function publish(c) {
+    var list = found[c].slice();
+    if (SITE.newestFirst) list.reverse();
+    G[c] = list;
+    if (inGal && cat === c) render(c);
+  }
+  function load(c) {
+    if (started[c]) return; started[c] = true;
+    var start = 1;
+    (function chunk() {
+      var res = new Array(CHUNK), left = CHUNK;
+      for (var k = 0; k < CHUNK; k++) (function (k) {
+        findOne(c, start + k, function (r) {
+          res[k] = r;
+          if (--left) return;
+          var i = 0;
+          while (i < CHUNK && res[i]) found[c].push(res[i++]);
+          if (i === CHUNK) { start += CHUNK; publish(c); chunk(); }
+          else { loaded[c] = true; publish(c); }
+        });
+      })(k);
+    })();
+  }
   var MODE = { illust: 'free', standing: 'free tall', sd: 'sq' };
   var cat = 'illust', inGal = false;
 
@@ -19,6 +61,7 @@
     gal.className = 'gal ' + MODE[c];
     var list = G[c];
     if (!list.length) {
+      if (!loaded[c]) { var ld = document.createElement('p'); ld.className = 'note'; ld.textContent = '読み込み中…'; gal.appendChild(ld); return; }
       for (var k = 0; k < 6; k++) {
         var f0 = document.createElement('figure'), p = document.createElement('div');
         p.className = 'ph'; p.textContent = 'Coming soon';
@@ -31,11 +74,7 @@
       th.type = 'button'; th.className = 'th';
       th.setAttribute('aria-label', g.caption ? g.caption : '拡大して見る');
       th.style.backgroundImage = 'url("' + g.src + '")';
-      if (c !== 'sd') {
-        var pi = new Image();
-        pi.onload = function () { th.style.aspectRatio = pi.naturalWidth + ' / ' + pi.naturalHeight; };
-        pi.src = g.src;
-      }
+      if (c !== 'sd' && g.w && g.h) th.style.aspectRatio = g.w + ' / ' + g.h;
       th.onclick = function () { openLb(c, i); };
       f.appendChild(th); gal.appendChild(f);
     });
@@ -102,6 +141,7 @@
       cat = c;
       var was = inGal; inGal = true;
       top.hidden = true; gv.hidden = false;
+      load(cat);
       render(cat);
       if (!was) window.scrollTo(0, 0);
     } else {
