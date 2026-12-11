@@ -6,12 +6,10 @@
   var SITE = window.SITE || {};
   var CAPS = SITE.captions || {};
   var GROUPS = SITE.sdGroups || [];
-     var FOLDER = {
-    illust: 'images/illust/',
-    standing: 'images/standing/',
-    sd: 'images/sd/'
-  };
-   
+  /* 画像フォルダの置き場所。GitHub上で images/ の中に入れているので 'images/' にしています。
+     リポジトリの一番上に置く場合は '' にします。 */
+  var BASE = 'images/';
+  var FOLDER = { illust: BASE + 'illust/', standing: BASE + 'standing/', sd: BASE + 'sd/' };
   var MODE = { illust: 'free', standing: 'free tall', sd: 'sq' };
   var EXTS = ['webp', 'png', 'jpg'];
   var CHUNK = 12;
@@ -19,11 +17,7 @@
   var G = {}, found = {}, loaded = {}, started = {};
 
   function keyOf(c, g) { return c === 'sd' && GROUPS.length ? 'sd/' + g : c; }
-  function folderOf(c, g) {
-  return c === 'sd' && GROUPS.length
-    ? 'images/sd/' + g + '/'
-    : FOLDER[c];
-}
+  function folderOf(c, g) { return c === 'sd' && GROUPS.length ? BASE + 'sd/' + g + '/' : FOLDER[c]; }
   function capsOf(c, g) {
     if (c === 'sd' && GROUPS.length) return (CAPS.sd && CAPS.sd[g]) || {};
     return CAPS[c] || {};
